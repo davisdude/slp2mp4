@@ -133,17 +133,11 @@ class Orchestrator:
             player1 = (" + ").join(slot.name for slot in players.entrant_1)
             player2 = (" + ").join(slot.name for slot in players.entrant_2)
             player1_chars = (" + ").join(
-                slot.name
-                + " ("
-                + (", ").join(char.name for char in slot.characters)
-                + ")"
+                f"{slot.name} ({(', ').join(char.name for char in slot.characters)})"
                 for slot in players.entrant_1
             )
             player2_chars = (" + ").join(
-                slot.name
-                + " ("
-                + (", ").join(char.name for char in slot.characters)
-                + ")"
+                f"{slot.name} ({(', ').join(char.name for char in slot.characters)})"
                 for slot in players.entrant_2
             )
         else:
