@@ -2,6 +2,24 @@
 
 ## In-Progress
 
+## 4.0.0
+
+- Totally reworked all internals
+- Improved file output options:
+    - Removed `prepend_directory` option
+    - Added "video name template" option (only available if `context.json` exists)
+- Removed concept of different modes
+- Optionally exclude sets marked for stream (via `context.json`)
+- Combine videos for easier upload ([#50](https://github.com/davisdude/slp2mp4/issues/50))
+- Added `monitor` option to continuously scan for input files ([#20](https://github.com/davisdude/slp2mp4/issues/20))
+- Auto-generate CLI / GUI config menus ([#33](https://github.com/davisdude/slp2mp4/issues/33))
+- Allow users to configure temp dir more easily ([#23](https://github.com/davisdude/slp2mp4/issues/23))
+- Testing! ([#8](https://github.com/davisdude/slp2mp4/issues/8))
+- Options to override anti-aliasing settings ([#51](https://github.com/davisdude/slp2mp4/issues/51))
+- Custom gecko codes ([#54](https://github.com/davisdude/slp2mp4/issues/54))
+- Fixed renders under load stopping as soon as "GAME!" appeared
+- Fixed ffmpeg invocation errors caused by PyInstaller
+
 ## 3.1.1
 
 - Changed the replacement chars for "." and "/" to "․" and  "⧸", respectively

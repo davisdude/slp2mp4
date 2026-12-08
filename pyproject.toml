@@ -20,35 +20,40 @@ classifiers = [
 ]
 dependencies = [
     "pathvalidate",
+    "watchdog",
+    "psutil",
+    "frozendict",  # Replace with builtin in 3.15
 ]
 dynamic = [
     "version",
 ]
 
-# TODO: Checks for tkinter / tcl
 [project.optional-dependencies]
 gui = [
     "tomli-w",
 ]
+test = [
+    "pytest"
+]
 
 [tool.hatch.build.targets.sdist]
 include = [
-  "src/slp2mp4/*.py",
-  "src/slp2mp4/*.toml",
+  "slp2mp4/*.py",
+  "slp2mp4/*.toml",
 ]
 
 [tool.hatch.version]
 source = "vcs"
 
 [tool.hatch.build.hooks.vcs]
-version-file = "src/slp2mp4/version.py"
+version-file = "slp2mp4/version.py"
 
 [project.urls]
 Homepage = "https://github.com/davisdude/slp2mp4"
 Issues = "https://github.com/davisdude/slp2mp4/issues"
 
 [project.scripts]
-slp2mp4 = "slp2mp4.bin.main:main"
+slp2mp4 = "slp2mp4.cli:main"
 
 [project.gui-scripts]
-slp2mp4_gui = "slp2mp4.bin.gui:main"
+slp2mp4_gui = "slp2mp4.gui:main"

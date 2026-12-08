@@ -5,9 +5,9 @@ jobs:
     strategy:
       matrix:
         platform: [windows-latest, ubuntu-22.04]
-        script: [src/slp2mp4/bin/gui.py]
+        script: [slp2mp4/gui.py]
         include:
-          - script: src/slp2mp4/bin/gui.py
+          - script: slp2mp4/gui.py
             name: slp2mp4_gui
             pip_install_suffix: "[gui]"
     runs-on: ${{ matrix.platform }}
@@ -29,7 +29,7 @@ jobs:
 
       - name: Run pyinstaller
         run: |
-          pyinstaller --name ${{ matrix.name }} --add-data "src/slp2mp4/defaults.toml:slp2mp4/" --onefile ${{ matrix.script }}
+          pyinstaller --name ${{ matrix.name }} --add-data "slp2mp4/defaults.toml:slp2mp4/" --onefile ${{ matrix.script }}
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -42,9 +42,9 @@ jobs:
     strategy:
       matrix:
         platform: [windows-latest]
-        script: [src/slp2mp4/bin/gui.py]
+        script: [slp2mp4/gui.py]
         include:
-          - script: src/slp2mp4/bin/gui.py
+          - script: slp2mp4/gui.py
             name: slp2mp4_gui
             pip_install_suffix: "[gui]"
     runs-on: ${{ matrix.platform }}
@@ -67,18 +67,32 @@ jobs:
       - name: Download FFmpeg
         run: |
           Invoke-WebRequest -Uri "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-full.7z" -OutFile "ffmpeg-release-full.7z"
-          7z e ffmpeg-release-full.7z -olib/ffmpeg "*/bin/ffmpeg.exe" "*/LICENSE" "*/README.txt"
+          7z e ffmpeg-release-full.7z -olib/ffmpeg "*/bin/ffmpeg.exe" "*/bin/ffprobe.exe" "*/LICENSE" "*/README.txt"
 
-      - name: Update defaults.toml to use bundled FFmpeg exe
+      - name: Update defaults.toml to use bundled FFmpeg
         run: |
-          (Get-Content src/slp2mp4/defaults.toml) `
+          (Get-Content slp2mp4/defaults.toml) `
             -replace 'ffmpeg = "ffmpeg"', 'ffmpeg = "_internal/slp2mp4/lib/ffmpeg/ffmpeg.exe"' |
-            Set-Content src/slp2mp4/defaults.toml
+            Set-Content slp2mp4/defaults.toml
+        shell: pwsh
+
+      - name: Update defaults.toml to use bundled ffprobe
+        run: |
+          (Get-Content slp2mp4/defaults.toml) `
+            -replace 'ffprobe = ""', 'ffprobe = "_internal/slp2mp4/lib/ffmpeg/ffprobe.exe"' |
+            Set-Content slp2mp4/defaults.toml
+        shell: pwsh
+
+      - name: Update util.py to make `get_env` bundled by default
+        run: |
+          (Get-Content slp2mp4/util.py) `
+            -replace 'def get_env\(bundled=False\):', 'def get_env(bundled=True):' |
+            Set-Content slp2mp4/util.py
         shell: pwsh
 
       - name: Run pyinstaller
         run: |
-          pyinstaller --name ${{ matrix.name }} --add-data "src/slp2mp4/defaults.toml:slp2mp4/" --add-data "lib/ffmpeg:slp2mp4/lib/ffmpeg" --onedir ${{ matrix.script }}
+          pyinstaller --name ${{ matrix.name }} --add-data "slp2mp4/defaults.toml:slp2mp4/" --add-data "lib/ffmpeg:slp2mp4/lib/ffmpeg" --onedir ${{ matrix.script }}
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4

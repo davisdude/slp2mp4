@@ -2,11 +2,15 @@
 ffmpeg = "ffmpeg"
 slippi_playback = "~/AppData/Roaming/Slippi Launcher/playback/Slippi Dolphin.exe"
 ssbm_iso = "~/Downloads/Super Smash Bros. Melee (USA) (En,Ja) (Rev 2).iso"
+ffprobe = ""
 
 [dolphin]
 backend = "OGL"
 resolution = "1080p"
+msaa = 1
+ssaa = true
 bitrate = 16000
+custom_gecko_codes = ""
 
 [dolphin.gecko_codes]
 "$Optional: Show Player Names" = true
@@ -24,9 +28,10 @@ volume = 25
 
 [runtime]
 parallel = 0
-prepend_directory = true
 youtubify_names = true
 preserve_directory_structure = false
+exclude_streamed_sets = false
+video_name_template = "{players} - {tournament_name} - {event_name} - {phase_name} {round_name_short}.mp4"
 
 [runtime.name_replacements]
 "-" = "–"
