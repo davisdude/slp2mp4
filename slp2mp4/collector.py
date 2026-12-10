@@ -186,7 +186,7 @@ class Collector:
             yield from self._recurse(input_path, tmpdir, new_state)
             return True
         except ZIP_ERRORS as exc:
-            self.log.error(f"Invalid zip or corrupt file '{input_path}': {exc}")
+            self.log.error(f"Invalid zip or corrupt file '{path}': {exc}")
             return False
 
     def _handle_slp(self, input_path: Path, path: Path, state: RecurseState):
