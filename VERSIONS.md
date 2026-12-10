@@ -5,6 +5,10 @@
 - Initial scoreboard implementation ([#7](https://github.com/davisdude/slp2mp4/issues/7))
 - Added `--help-most` and `--help-all`
 
+## 4.0.1
+
+- Fixed invalid zip file logging
+
 ## 4.0.0
 
 - Totally reworked all internals
