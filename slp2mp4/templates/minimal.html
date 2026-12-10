@@ -10,6 +10,9 @@
                     <span class="small">{{ slot.prefixes[i] }}</span>
                     <span>{{ slot.display_names[i] }}</span>
                     <span class="small">{{ slot.pronouns[i] }}</span>
+                    {% if (i == sb.slp.context.num_teams - 1) and slot.losers %}
+                    <span class="small">[L]</span>
+                    {% endif %}
                 </div>
                 {% endfor %}
             </div>
@@ -19,6 +22,9 @@
             <div class="container">
                 {% for i in range(sb.slp.context.num_teams) %}
                 <div class="info">
+                    {% if (i == sb.slp.context.num_teams - 1) and slot.losers %}
+                    <span class="small">[L]</span>
+                    {% endif %}
                     <span class="small">{{ slot.prefixes[i] }}</span>
                     <span>{{ slot.display_names[i] }}</span>
                     <span class="small">{{ slot.pronouns[i] }}</span>

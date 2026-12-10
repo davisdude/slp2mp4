@@ -25,6 +25,9 @@
                             <span class="combatant-sponsor">{{ slot.prefixes[i] }}</span>
                             <span class="combatant-tag">{{ slot.display_names[i] }}</span>
                             <span class="combatant-pronouns">{{ slot.pronouns[i] }}</span>
+                            {% if (i == sb.slp.context.num_teams - 1) and slot.losers %}
+                            <span class="combatant-pronouns">[L]</span>
+                            {% endif %}
                         </div>
                         {% endfor %}
                     </div>
