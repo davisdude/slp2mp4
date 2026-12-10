@@ -2,6 +2,10 @@
 
 ## In-Progress
 
+## 4.0.1
+
+- Fixed invalid zip file logging
+
 ## 4.0.0
 
 - Totally reworked all internals
